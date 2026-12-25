@@ -53,7 +53,20 @@
         ${tags(t.tags)}${links(t.links)}
       </div>
     </div>`;
-  $("#tlWork").innerHTML = S.timeline.filter((t) => t.type === "work").map((t) => row(t).replace('<ul>', `${t.highlights ? `<div class="hl">${t.highlights.map((x) => `<span>🏅 ${esc(x)}</span>`).join("")}</div>` : ""}<ul>`)).join("");
+  /* Experience: profile card + impact cards */
+  const XI = ["☕", "🧠", "📈", "🔄", "⚡", "📋", "🏅"];
+  $("#tlWork").innerHTML = S.timeline.filter((t) => t.type === "work").map((t) => `
+    <div class="xp">
+      <aside class="xp-side reveal">
+        <div class="xp-logo">CGI</div>
+        <h3>${esc(t.title)}</h3>
+        <div class="org">${esc(t.org)}</div>
+        <div class="xp-meta"><span>📅 ${esc(t.period)}</span><span>📍 ${esc(t.place || "")}</span></div>
+        ${t.highlights ? `<div class="hl">${t.highlights.map((x) => `<span>🏅 ${esc(x)}</span>`).join("")}</div>` : ""}
+        ${tags(t.tags)}
+      </aside>
+      <div class="xp-grid">${t.points.map((p, k) => `<div class="xp-card reveal ${k === t.points.length - 1 ? "wide" : ""}"><span class="xp-ic">${XI[k] || "✔"}</span><p>${esc(p)}</p></div>`).join("")}</div>
+    </div>`).join("");
 
   /* Education: two distinct cards */
   $("#tlEducation").innerHTML = S.timeline.filter((t) => t.type === "education").map((t) => `
@@ -78,43 +91,40 @@
       </div>
     </article>`).join("");
 
-  /* Projects: clean flip cards, newest first */
-  const RANK = (p) => (/2026/.test(p.period) ? 3 : /2023/.test(p.period) ? 2 : 1) + (/December/.test(p.period) ? 0.5 : 0);
-  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, stack: t.org, summary: t.summary, points: t.points, links: t.links }))
-    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, stack: p.status, summary: p.summary, points: p.points })))
-    .sort((a, b) => RANK(b) - RANK(a));
-  $("#projectGrid").innerHTML = `<div class="pjs">${projs.map((p) => `
-    <article class="pj reveal" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to see details">
-      <div class="pj-in">
-        <div class="pj-face pj-front">
-          <span class="pj-date">${esc(p.period)}</span>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
-          <div class="pj-foot"><span class="pj-stack">${esc(p.stack)}</span><span class="pj-tap">Details ↻</span></div>
-        </div>
-        <div class="pj-face pj-back">
-          <h3>${esc(p.title)}</h3>
-          <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          <div class="pj-foot">${p.links ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : "<span></span>"}<span class="pj-tap">Back ↻</span></div>
-        </div>
+  /* Projects: tabbed showcase */
+  const PICON = { complaint: "📨", rental: "🧰", home: "🏠" };
+  const picon = (t) => (/complaint/i.test(t) ? PICON.complaint : /rental/i.test(t) ? PICON.rental : /home/i.test(t) ? PICON.home : "💡");
+  const projs = S.timeline.filter((t) => t.type === "project");
+  $("#projectGrid").innerHTML = `
+    <div class="show">
+      <div class="show-tabs" role="tablist">${projs.map((p, i) => `<button class="tab ${i === 0 ? "on" : ""}" role="tab" data-i="${i}"><span class="tab-n">0${i + 1}</span><span class="tab-t"><b>${esc(p.title)}</b><small>${esc(p.period)}</small></span></button>`).join("")}</div>
+      <div class="show-panel" id="showPanel"></div>
+    </div>`;
+  const renderProj = (i) => {
+    const p = projs[i];
+    $("#showPanel").innerHTML = `
+      <div class="sp-main">
+        <div class="sp-head"><span class="sp-date">${esc(p.period)}</span><h3>${esc(p.title)}</h3><div class="sp-stack">${esc(p.org)}</div></div>
+        <p class="sp-sum">${esc(p.summary)}</p>
+        <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${links(p.links)}
       </div>
-    </article>`).join("")}</div>`;
-  function fitFlips() {
-    const cards = [...document.querySelectorAll(".pj")];
-    cards.forEach((c) => (c.style.height = "1px"));
-    const need = cards.map((c) => Math.max(...[...c.querySelectorAll(".pj-face")].map((f) => f.scrollHeight)));
-    const rows = {};
-    cards.forEach((c, i) => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(i); });
-    Object.values(rows).forEach((idx) => { const h = Math.max(...idx.map((i) => need[i])) + 4; idx.forEach((i) => (cards[i].style.height = h + "px")); });
-  }
-  addEventListener("load", fitFlips); addEventListener("resize", fitFlips);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFlips);
-  setTimeout(fitFlips, 0);
-  document.querySelectorAll(".pj").forEach((c) => {
-    const toggle = () => c.classList.toggle("flipped");
-    c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-  });
+      <div class="sp-art"><div class="art-orb">${picon(p.title)}</div>
+        ${p.metrics ? `<div class="metrics">${p.metrics.map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>` : `<div class="chips">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>`}
+      </div>`;
+    const panel = $("#showPanel"); panel.classList.remove("pop"); void panel.offsetWidth; panel.classList.add("pop");
+  };
+  renderProj(0);
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.remove("on")); b.classList.add("on"); renderProj(+b.dataset.i);
+  }));
+
+  /* Ticker + hero symbols */
+  const skillsFlat = S.skills.filter((g) => g.group !== "Certifications").flatMap((g) => g.items);
+  const tick = skillsFlat.map((s) => `<span>${esc(s)}</span>`).join("");
+  $("#ticker").innerHTML = `<div class="tick-track">${tick}${tick}</div>`;
+  const SYM = [["{ }", 3, 12], ["AI", 20, 86], ["</>", 36, 8], ["∑", 50, 87], ["01", 62, 6], ["λ", 78, 88], ["SQL", 91, 10], ["∇", 95, 72]];
+  $("#symbols").innerHTML = SYM.map(([s, l, t], i) => `<span style="left:${l}%;top:${t}%;animation-delay:${i * 0.9}s;font-size:${16 + (i % 3) * 8}px">${s}</span>`).join("");
 
   /* Skills */
   $("#skillGrid").innerHTML = S.skills.map((g) => `

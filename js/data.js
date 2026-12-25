@@ -97,7 +97,7 @@ window.SITE = {
         "Designed a SharePoint List validation process so business users can update and verify job information.",
         "Served as offshore Lead; received the Bronze Award for outstanding performance and client satisfaction."
       ],
-      highlights: ["Bronze Award", "Offshore Lead", "3 years"],
+      highlights: ["Bronze Award", "Offshore Lead"],
       tags: ["Java Full Stack", "LLMs", "H2O Driverless AI", "Databricks", "Azure", "PySpark", "PowerApps", "SharePoint"]
     },
     {
@@ -124,13 +124,7 @@ window.SITE = {
     }
   ],
 
-  /* Extra projects not on the resume timeline (shown in Projects section only) */
-  extraProjects: [
-    { title: "Robotic Arm Water Dispenser", period: "2026", summary: "Robotic-arm water dispenser with an analytical simulation and bill of materials.", category: "design", status: "IISc project",
-      points: ["Designed a robotic-arm water dispenser (Ward ID 03) with an analytical simulation and a bill of materials."], tags: ["Robotics", "Simulation", "BOM"] },
-    { title: "Chair Design Model", period: "2026", summary: "Team-built chair model for Creative Engineering Design.", category: "design", status: "IISc team project",
-      points: ["A team-built physical chair model for Creative Engineering Design, taken from concept to presentation."], tags: ["Product Design", "Prototyping", "Teamwork"] }
-  ],
+  extraProjects: [],
 
   skills: [
     { group: "Languages", items: ["Python", "Java", "SQL", "PySpark"] },

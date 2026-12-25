@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body>
   <div id="progress"></div>
@@ -29,8 +29,10 @@
   </header>
 
   <section id="home" class="hero">
+    <div class="symbols" id="symbols"></div>
     <div class="wrap hero-grid">
       <div>
+        <span class="open"><i></i> Open to GenAI, ML &amp; data roles</span>
         <p class="eyebrow">Hello, I'm</p>
         <h1 id="heroName"></h1>
         <h2 class="typed"><span id="typed"></span><span class="cursor">|</span></h2>
@@ -48,6 +50,8 @@
       </div>
     </div>
   </section>
+
+  <div class="ticker" id="ticker" aria-hidden="true"></div>
 
   <section id="about" class="section">
     <div class="wrap">
@@ -72,7 +76,7 @@
   <section id="experience" class="section">
     <div class="wrap">
       <h2 class="title">Experience</h2>
-      <div class="tl" id="tlWork"></div>
+      <div id="tlWork"></div>
     </div>
   </section>
 
@@ -107,7 +111,7 @@
   <section id="contact" class="contact">
     <div class="wrap">
       <h2 class="title light">Get in touch</h2>
-      <p class="lead2">Open to opportunities in GenAI, deep learning, ML and data engineering.</p>
+      <p class="lead2">Open to opportunities in GenAI, deep learning, ML and data engineering. <span class="wave">👋</span></p>
       <p class="loc" id="loc"></p>
       <div class="cta center" id="contactBtns"></div>
     </div>
@@ -116,7 +120,7 @@
   <footer><p>© <span id="year"></span> Rajshree Khandare</p></footer>
   <button id="toTop" aria-label="Back to top">↑</button>
 
-  <script src="js/data.js?v=8"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>
