@@ -121,3 +121,27 @@ footer{background:#07152b;color:#8fa3c4;text-align:center;padding:16px;font-size
 }
 @media(min-width:861px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.interests{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* FLIP CARDS */
+.grid{align-items:stretch}
+.flip{perspective:1200px;height:385px;cursor:pointer;outline:none}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.flip:focus-visible .flip-in{box-shadow:0 0 0 3px rgba(245,138,31,.5);border-radius:10px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:10px;padding:18px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s}
+.flip:hover .face{box-shadow:0 10px 24px rgba(11,31,63,.12)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--navy),var(--navy2));color:#e6eefc;border-color:var(--navy);border-top-color:var(--yellow);overflow-y:auto}
+.face.back h3{color:var(--yellow);font-size:.95rem;margin-bottom:8px}
+.face.back ul{margin:0 0 6px 16px;font-size:.8rem;color:#d4e0f5}.face.back li{margin-bottom:6px}
+.face.back .links a{color:var(--yellow);border-color:var(--yellow)}.face.back .links a:hover{background:var(--yellow);color:var(--navy)}
+.sum{font-size:.84rem;color:var(--muted);margin:6px 0 4px}
+.tap{margin-top:auto;padding-top:10px;font-size:.72rem;font-weight:600;color:var(--orange);letter-spacing:.3px}
+.face.back .tap{color:var(--yellow)}
+.face .tags{margin-top:6px}
+@media(max-width:860px){.flip{height:auto;min-height:300px}}
+.flip{height:372px;font-size:15px;line-height:1.6}
+.face .date{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.face h3{font-size:.98rem;color:var(--navy);margin:4px 0 2px;line-height:1.35}
+.face .org{font-size:.78rem;margin-bottom:4px}
+.face .tags span{background:#fff3de;color:#a85a00}
+.face.back ul{font-size:.77rem}.face.back li{margin-bottom:4px}

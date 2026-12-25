@@ -58,17 +58,33 @@
   fill("#tlWork", "work");
   fill("#tlPub", "publication");
 
-  /* Projects (newest first) */
-  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, points: t.points, links: t.links }))
-    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, points: p.points })));
+  /* Projects (newest first) - flip cards */
+  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, summary: t.summary, points: t.points, tags: t.tags, links: t.links }))
+    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, summary: p.summary, points: p.points, tags: p.tags })));
   $("#projectGrid").innerHTML = projs.map((p) => `
-    <article class="card reveal">
-      <div class="date">${esc(p.period)}</div>
-      <h3>${esc(p.title)}</h3>
-      <div class="org">${esc(p.sub)}</div>
-      <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      ${links(p.links)}
+    <article class="flip reveal" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
+      <div class="flip-in">
+        <div class="face front">
+          <div class="date">${esc(p.period)}</div>
+          <h3>${esc(p.title)}</h3>
+          <div class="org">${esc(p.sub)}</div>
+          <p class="sum">${esc(p.summary || "")}</p>
+          ${tags(p.tags)}
+          <div class="tap">Tap to see more ↻</div>
+        </div>
+        <div class="face back">
+          <h3>${esc(p.title)}</h3>
+          <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          ${links(p.links)}
+          <div class="tap">Tap to go back ↻</div>
+        </div>
+      </div>
     </article>`).join("");
+  document.querySelectorAll(".flip").forEach((c) => {
+    const toggle = () => c.classList.toggle("flipped");
+    c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
 
   /* Skills */
   $("#skillGrid").innerHTML = S.skills.map((g) => `
