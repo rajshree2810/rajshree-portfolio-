@@ -21,13 +21,6 @@ window.SITE = {
     "I've co-authored a paper at IEEE TENCON 2023 on vision transformers, and I enjoy shipping end-to-end projects, from a model to a live demo. Outside work, I paint."
   ],
 
-  stats: [
-    { value: 3, suffix: "", label: "Years at CGI" },
-    { value: 1, suffix: "", label: "IEEE publication" },
-    { value: 5, suffix: "", label: "Projects" },
-    { value: 1, suffix: "", label: "Bronze Award" }
-  ],
-
   location: "Bengaluru, Karnataka",
 
   links: {
@@ -164,15 +157,6 @@ window.SITE = {
   interests: [
     { icon: "🎨", title: "Painting", text: "I paint small themed tiles, from cartoons to coffee quotes, and have sold them at a campus art stall.", image: "assets/art-stall.jpg" },
     { icon: "🤖", title: "AI & Machine Learning", text: "Exploring GenAI, deep learning and how they can solve real problems." },
-    { icon: "🏭", title: "Smart Manufacturing", text: "Interested in factories that sense, decide and adapt using data." },
-    { icon: "✈️", title: "Travel & Nature", text: "Forts, hills and flame-of-the-forest trees: I love a good view." }
-  ],
-
-  gallery: [
-    { src: "assets/iisc.jpg", cap: "At IISc, Bangalore" },
-    { src: "assets/art-stall.jpg", cap: "My painted tile stall" },
-    { src: "assets/cgi.jpg", cap: "My CGI days" },
-    { src: "assets/garden.jpg", cap: "Bangalore bloom season" },
-    { src: "assets/fort.jpg", cap: "Fort views" }
+    { icon: "🏭", title: "Smart Manufacturing", text: "Interested in factories that sense, decide and adapt using data." }
   ]
 };

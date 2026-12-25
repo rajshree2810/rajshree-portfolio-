@@ -36,7 +36,6 @@
 
   /* ---------- About ---------- */
   $("#aboutText").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
-  $("#stats").innerHTML = S.stats.map((s) => `<div class="stat"><b data-n="${s.value}" data-s="${s.suffix}">0</b><small>${esc(s.label)}</small></div>`).join("");
 
   /* ---------- Timeline ---------- */
   const ICON = { work: "💼", education: "🎓", project: "🛠️", publication: "📄" };
@@ -85,13 +84,6 @@
   $("#interestGrid").innerHTML = S.interests.map((i) => `
     <div class="int reveal">${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy">` : ""}
     <div><div class="ic">${i.icon}</div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
-  $("#gallery").innerHTML = S.gallery.map((g) => `<figure class="reveal"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><figcaption>${esc(g.cap)}</figcaption></figure>`).join("");
-  const lb = $("#lightbox");
-  document.querySelectorAll(".gallery figure").forEach((f) => f.addEventListener("click", () => {
-    $("img", lb).src = $("img", f).src; $("p", lb).textContent = $("figcaption", f).textContent; lb.classList.add("on");
-  }));
-  lb.addEventListener("click", () => lb.classList.remove("on"));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("on"));
 
   /* ---------- Filters ---------- */
   document.querySelectorAll(".filters").forEach((bar) => {
