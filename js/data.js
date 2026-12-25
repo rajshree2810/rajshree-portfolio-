@@ -38,6 +38,7 @@ window.SITE = {
       period: "December 2026",
       title: "Complaint Triage (NLP)",
       summary: "NLP classifier on 65K CFPB consumer complaints (85.3% accuracy) with a live in-browser demo.",
+      metrics: [{ v: "65K", l: "complaints" }, { v: "85.3%", l: "accuracy" }, { v: "4x", l: "faster than CNN" }, { v: "11", l: "tests" }],
       org: "Python, scikit-learn, PyTorch, JavaScript",
       points: [
         "Built an end-to-end NLP classifier on 65K public CFPB consumer complaints with a time-based split; compared TF-IDF + logistic regression (85.3% accuracy) against a PyTorch text CNN, and the simpler model won and ran 4x faster.",
@@ -97,6 +98,7 @@ window.SITE = {
         "Designed a SharePoint List validation process so business users can update and verify job information.",
         "Served as offshore Lead; received the Bronze Award for outstanding performance and client satisfaction."
       ],
+      highlights: ["Bronze Award", "Offshore Lead", "3 years"],
       tags: ["Java Full Stack", "LLMs", "H2O Driverless AI", "Databricks", "Azure", "PySpark", "PowerApps", "SharePoint"]
     },
     {

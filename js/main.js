@@ -53,16 +53,48 @@
         ${tags(t.tags)}${links(t.links)}
       </div>
     </div>`;
-  const fill = (id, type) => ($(id).innerHTML = S.timeline.filter((t) => t.type === type).map(row).join(""));
-  fill("#tlEducation", "education");
-  fill("#tlWork", "work");
-  fill("#tlPub", "publication");
+  $("#tlWork").innerHTML = S.timeline.filter((t) => t.type === "work").map((t) => row(t).replace('<ul>', `${t.highlights ? `<div class="hl">${t.highlights.map((x) => `<span>🏅 ${esc(x)}</span>`).join("")}</div>` : ""}<ul>`)).join("");
 
-  /* Projects (newest first) - flip cards */
-  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, summary: t.summary, points: t.points, tags: t.tags, links: t.links }))
-    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, summary: p.summary, points: p.points, tags: p.tags })));
-  $("#projectGrid").innerHTML = projs.map((p) => `
-    <article class="flip reveal" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
+  /* Education: two distinct cards */
+  $("#tlEducation").innerHTML = S.timeline.filter((t) => t.type === "education").map((t) => `
+    <article class="edu-card reveal ${isCurrent(t) ? "now" : ""}">
+      <div class="edu-top"><span class="edu-year">${esc(t.period)}</span>${isCurrent(t) ? '<span class="badge">Current</span>' : ""}</div>
+      <h3>${esc(t.title)}</h3>
+      <div class="org">${esc(t.org)}</div>
+      <div class="place">📍 ${esc(t.place || "")}</div>
+      ${t.points.length ? `<ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      ${tags(t.tags)}
+    </article>`).join("");
+
+  /* Publication: featured card */
+  $("#tlPub").innerHTML = S.timeline.filter((t) => t.type === "publication").map((t) => `
+    <article class="pub-card reveal">
+      <div class="pub-side"><div class="pub-ieee">IEEE</div><div class="pub-conf">TENCON 2023</div><div class="pub-date">${esc(t.period)}</div></div>
+      <div class="pub-body">
+        <h3>${esc(t.title)}</h3>
+        <div class="org">${esc(t.org)}</div>
+        <ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        ${tags(t.tags)}${links(t.links)}
+      </div>
+    </article>`).join("");
+
+  /* Projects: featured card + flip cards */
+  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, summary: t.summary, points: t.points, tags: t.tags, links: t.links, metrics: t.metrics }))
+    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, summary: p.summary, points: p.points, tags: p.tags, iisc: true })));
+  const featured = projs.find((p) => p.metrics), others = projs.filter((p) => p !== featured);
+  const feat = featured ? `
+    <article class="feat reveal">
+      <div>
+        <span class="chipdate">${esc(featured.period)} | Featured</span>
+        <h3>${esc(featured.title)}</h3>
+        <div class="org">${esc(featured.sub)}</div>
+        <ul>${featured.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${links(featured.links)}
+      </div>
+      <div class="metrics">${featured.metrics.map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>
+    </article>` : "";
+  const flipCard = (p) => `
+    <article class="flip reveal ${p.iisc ? "iisc" : ""}" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
       <div class="flip-in">
         <div class="face front">
           <div class="date">${esc(p.period)}</div>
@@ -79,7 +111,8 @@
           <div class="tap">Tap to go back ↻</div>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
+  $("#projectGrid").innerHTML = feat + `<div class="flips">${others.map(flipCard).join("")}</div>`;
   document.querySelectorAll(".flip").forEach((c) => {
     const toggle = () => c.classList.toggle("flipped");
     c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });

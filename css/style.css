@@ -145,3 +145,59 @@ footer{background:#07152b;color:#8fa3c4;text-align:center;padding:16px;font-size
 .face .org{font-size:.78rem;margin-bottom:4px}
 .face .tags span{background:#fff3de;color:#a85a00}
 .face.back ul{font-size:.77rem}.face.back li{margin-bottom:4px}
+
+/* ---- v3 layout ---- */
+.grid{display:block}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.flip{height:300px}
+.face{padding:16px}
+.face.back ul{font-size:.76rem}
+.flip.iisc .face.front{background:#fff8ee;border-top-color:var(--yellow)}
+
+/* featured project */
+.feat{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#e6eefc;border-radius:14px;padding:26px 28px;border-left:5px solid var(--orange)}
+.feat h3{font-size:1.25rem;color:#fff;margin:6px 0 2px}
+.feat .org{color:var(--yellow);margin-bottom:8px}
+.feat ul{margin:0 0 8px 18px;font-size:.85rem;color:#cfdcf2}.feat li{margin-bottom:6px}
+.chipdate{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:var(--grad);color:var(--navy);padding:3px 11px;border-radius:20px}
+.feat .links a{color:var(--yellow);border-color:var(--yellow)}.feat .links a:hover{background:var(--yellow);color:var(--navy)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.metrics div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 10px;text-align:center}
+.metrics b{display:block;font-family:'Poppins';font-size:1.5rem;color:var(--yellow);line-height:1.1}
+.metrics span{font-size:.72rem;color:#b9c9e6}
+
+/* education */
+.edu{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.edu-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.edu-card.now{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#e6eefc;border:0;box-shadow:0 12px 28px rgba(11,31,63,.18);border-left:5px solid var(--orange)}
+.edu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.edu-year{font-weight:700;font-size:.85rem;color:var(--orange)}
+.edu-card.now .edu-year{color:var(--yellow)}
+.edu-card h3{font-size:1.05rem;color:var(--navy);line-height:1.35}.edu-card.now h3{color:#fff}
+.edu-card .org{margin:3px 0 2px}.edu-card.now .org{color:var(--yellow)}
+.edu-card .place{font-size:.8rem;color:var(--muted);margin-bottom:6px}.edu-card.now .place{color:#9fb4d6}
+.edu-card ul{margin:8px 0 4px 18px;font-size:.85rem;color:var(--muted)}.edu-card.now ul{color:#cfdcf2}
+.edu-card.now .tags span{background:rgba(255,255,255,.1);color:var(--yellow)}
+.edu-card .badge{margin-left:0}
+
+/* experience highlights */
+.hl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.hl span{font-size:.75rem;font-weight:600;background:var(--grad);color:var(--navy);padding:3px 12px;border-radius:20px}
+
+/* publication */
+.pub-card{display:grid;grid-template-columns:190px 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 6px 18px rgba(11,31,63,.06)}
+.pub-side{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center}
+.pub-ieee{font-family:'Poppins';font-weight:800;font-size:2rem;color:var(--yellow);letter-spacing:2px}
+.pub-conf{font-weight:600;font-size:.9rem;margin-top:2px}.pub-date{font-size:.78rem;color:#9fb4d6;margin-top:6px}
+.pub-body{padding:22px 24px}
+.pub-body h3{font-size:1.05rem;color:var(--navy)}
+.pub-body ul{margin:8px 0 4px 18px;font-size:.86rem;color:var(--muted)}.pub-body li{margin-bottom:5px}
+
+@media(max-width:1000px){.flips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .feat,.edu,.pub-card{grid-template-columns:1fr}
+  .flips{grid-template-columns:1fr}.flip{height:auto;min-height:290px}
+  .pub-side{padding:14px}
+}
+.flip{height:335px}
+.edu-card:not(.now) .tags span{background:#fff3de}
