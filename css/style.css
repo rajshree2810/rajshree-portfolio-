@@ -201,3 +201,24 @@ footer{background:#07152b;color:#8fa3c4;text-align:center;padding:16px;font-size
 }
 .flip{height:335px}
 .edu-card:not(.now) .tags span{background:#fff3de}
+
+/* ---- v4: all projects flip, 3-column grid ---- */
+.flips{grid-template-columns:repeat(3,1fr);margin-top:0}
+.flip{height:320px}
+.flip.wide{grid-column:span 2}
+.flip.wide .face.front{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#e6eefc;border:0;border-left:5px solid var(--orange)}
+.flip.wide .face.front .date{color:var(--yellow)}
+.flip.wide .face.front h3{color:#fff;font-size:1.15rem}
+.flip.wide .face.front .org{color:var(--yellow)}
+.flip.wide .face.front .sum{color:#cfdcf2}
+.flip.wide .face.front .tap{color:var(--yellow)}
+.flip.wide .metrics{grid-template-columns:repeat(4,1fr);margin-top:8px}
+.flip.wide .metrics b{font-size:1.3rem}
+.flip.wide .face.back{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--orange)}
+.flip.wide .face.back h3{color:var(--navy)}
+.flip.wide .face.back ul{color:var(--muted);font-size:.82rem}
+.flip.wide .face.back .tap{color:var(--orange)}
+.flip.wide .face.back .links a{color:var(--orange);border-color:var(--orange)}
+.flip.wide .face.back .links a:hover{background:var(--orange);color:#fff}
+@media(max-width:1000px){.flips{grid-template-columns:repeat(2,1fr)}.flip.wide{grid-column:span 2}}
+@media(max-width:860px){.flips{grid-template-columns:1fr}.flip.wide{grid-column:auto}.flip.wide .metrics{grid-template-columns:repeat(2,1fr)}.flip{height:auto;min-height:300px}}

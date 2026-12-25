@@ -81,38 +81,28 @@
   /* Projects: featured card + flip cards */
   const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, summary: t.summary, points: t.points, tags: t.tags, links: t.links, metrics: t.metrics }))
     .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, summary: p.summary, points: p.points, tags: p.tags, iisc: true })));
-  const featured = projs.find((p) => p.metrics), others = projs.filter((p) => p !== featured);
-  const feat = featured ? `
-    <article class="feat reveal">
-      <div>
-        <span class="chipdate">${esc(featured.period)} | Featured</span>
-        <h3>${esc(featured.title)}</h3>
-        <div class="org">${esc(featured.sub)}</div>
-        <ul>${featured.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${links(featured.links)}
-      </div>
-      <div class="metrics">${featured.metrics.map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>
-    </article>` : "";
   const flipCard = (p) => `
-    <article class="flip reveal ${p.iisc ? "iisc" : ""}" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
+    <article class="flip reveal ${p.metrics ? "wide" : ""} ${p.iisc ? "iisc" : ""}" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
       <div class="flip-in">
         <div class="face front">
-          <div class="date">${esc(p.period)}</div>
+          <div class="date">${esc(p.period)}${p.metrics ? " | Featured" : ""}</div>
           <h3>${esc(p.title)}</h3>
           <div class="org">${esc(p.sub)}</div>
           <p class="sum">${esc(p.summary || "")}</p>
-          ${tags(p.tags)}
+          ${p.metrics ? `<div class="metrics">${p.metrics.map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>` : tags(p.tags)}
           <div class="tap">Tap to see more ↻</div>
         </div>
         <div class="face back">
           <h3>${esc(p.title)}</h3>
           <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          ${p.metrics ? tags(p.tags) : ""}
           ${links(p.links)}
           <div class="tap">Tap to go back ↻</div>
         </div>
       </div>
     </article>`;
-  $("#projectGrid").innerHTML = feat + `<div class="flips">${others.map(flipCard).join("")}</div>`;
+  projs.sort((a, b) => (b.metrics ? 1 : 0) - (a.metrics ? 1 : 0));
+  $("#projectGrid").innerHTML = `<div class="flips">${projs.map(flipCard).join("")}</div>`;
   document.querySelectorAll(".flip").forEach((c) => {
     const toggle = () => c.classList.toggle("flipped");
     c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
