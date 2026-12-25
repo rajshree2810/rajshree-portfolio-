@@ -38,12 +38,12 @@ window.SITE = {
       type: "project",
       period: "December 2026",
       title: "Complaint Triage (NLP)",
-      summary: "NLP classifier on 65K CFPB consumer complaints (85.3% accuracy) with a live in-browser demo.",
+      summary: "Classifies 65K consumer complaints at 85.3% accuracy, with a live in-browser demo.",
       metrics: [{ v: "65K", l: "complaints" }, { v: "85.3%", l: "accuracy" }, { v: "4x", l: "faster than CNN" }, { v: "11", l: "tests" }],
       org: "Python, scikit-learn, PyTorch, JavaScript",
       points: [
-        "Built an end-to-end NLP classifier on 65K public CFPB consumer complaints with a time-based split; compared TF-IDF + logistic regression (85.3% accuracy) against a PyTorch text CNN, and the simpler model won and ran 4x faster.",
-        "Deployed a live in-browser demo on GitHub Pages by porting the model to JavaScript and checking it matches the Python model; added a PSI drift-check module, 11 tests and GitHub Actions CI."
+        "NLP classifier on 65K public CFPB complaints (time-based split). TF-IDF + logistic regression (85.3% accuracy) beat a PyTorch text CNN and ran 4x faster.",
+        "Live in-browser demo on GitHub Pages, with a PSI drift check, 11 tests and GitHub Actions CI."
       ],
       tags: ["NLP", "PyTorch", "scikit-learn", "GitHub Actions"],
       links: [{ t: "Live demo", url: "https://rajshree2810.github.io/complaint-triage/" }, { t: "GitHub", url: "https://github.com/rajshree2810/complaint-triage" }]
@@ -74,10 +74,11 @@ window.SITE = {
       type: "project",
       period: "September 2023",
       title: "Rental Platform for Tools and Equipment",
-      summary: "Tool and equipment rental platform with Razorpay payments, built on Spring Boot and MongoDB.",
+      summary: "Tool and equipment rental platform with Razorpay payments.",
       org: "Java, Spring Boot, MongoDB",
       points: [
-        "Developed a rental platform for purchasing tools and equipment, integrated with Razorpay for payments. Built the backend with Spring Boot for user operations and MongoDB for data storage."
+        "Rental platform for purchasing tools and equipment, integrated with Razorpay for payments.",
+        "Spring Boot backend for user operations and MongoDB for data storage."
       ],
       tags: ["Java", "Spring Boot", "MongoDB", "Razorpay"]
     },
@@ -103,10 +104,11 @@ window.SITE = {
       type: "project",
       period: "September 2021",
       title: "Home Automation Using Google Assistant",
-      summary: "ESP32 home automation controlled by Google Assistant through Sinric Pro.",
+      summary: "ESP32 home automation controlled by Google Assistant.",
       org: "Arduino, ESP32",
       points: [
-        "Built an ESP32 home automation system with Google Assistant control, using Sinric Pro."
+        "ESP32 home automation system with Google Assistant control.",
+        "Built using Sinric Pro."
       ],
       tags: ["ESP32", "Arduino", "Sinric Pro", "IoT"],
       links: [{ t: "Demo video", url: "https://youtu.be/uH_uPQNYnF0" }]
@@ -124,9 +126,9 @@ window.SITE = {
 
   /* Extra projects not on the resume timeline (shown in Projects section only) */
   extraProjects: [
-    { title: "Robotic Arm Water Dispenser", period: "2026", summary: "Robotic-arm water dispenser design with an analytical simulation and a bill of materials.", category: "design", status: "IISc project",
+    { title: "Robotic Arm Water Dispenser", period: "2026", summary: "Robotic-arm water dispenser with an analytical simulation and bill of materials.", category: "design", status: "IISc project",
       points: ["Designed a robotic-arm water dispenser (Ward ID 03) with an analytical simulation and a bill of materials."], tags: ["Robotics", "Simulation", "BOM"] },
-    { title: "Chair Design Model", period: "2026", summary: "Team-built physical chair model for Creative Engineering Design.", category: "design", status: "IISc team project",
+    { title: "Chair Design Model", period: "2026", summary: "Team-built chair model for Creative Engineering Design.", category: "design", status: "IISc team project",
       points: ["A team-built physical chair model for Creative Engineering Design, taken from concept to presentation."], tags: ["Product Design", "Prototyping", "Teamwork"] }
   ],
 

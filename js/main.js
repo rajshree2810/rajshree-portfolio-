@@ -78,43 +78,39 @@
       </div>
     </article>`).join("");
 
-  /* Projects: featured card + flip cards */
-  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, sub: t.org, summary: t.summary, points: t.points, tags: t.tags, links: t.links, metrics: t.metrics }))
-    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, sub: p.status, summary: p.summary, points: p.points, tags: p.tags, iisc: true })));
-  const flipCard = (p) => `
-    <article class="flip reveal ${p.metrics ? "wide" : ""} ${p.iisc ? "iisc" : ""}" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to flip">
-      <div class="flip-in">
-        <div class="face front">
-          <div class="date">${esc(p.period)}${p.metrics ? " | Featured" : ""}</div>
+  /* Projects: clean flip cards, newest first */
+  const RANK = (p) => (/2026/.test(p.period) ? 3 : /2023/.test(p.period) ? 2 : 1) + (/December/.test(p.period) ? 0.5 : 0);
+  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, stack: t.org, summary: t.summary, points: t.points, links: t.links }))
+    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, stack: p.status, summary: p.summary, points: p.points })))
+    .sort((a, b) => RANK(b) - RANK(a));
+  $("#projectGrid").innerHTML = `<div class="pjs">${projs.map((p) => `
+    <article class="pj reveal" tabindex="0" role="button" aria-label="${esc(p.title)}: tap to see details">
+      <div class="pj-in">
+        <div class="pj-face pj-front">
+          <span class="pj-date">${esc(p.period)}</span>
           <h3>${esc(p.title)}</h3>
-          <div class="org">${esc(p.sub)}</div>
-          <p class="sum">${esc(p.summary || "")}</p>
-          ${p.metrics ? `<div class="metrics">${p.metrics.map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>` : tags(p.tags)}
-          <div class="tap">Tap to see more ↻</div>
+          <p>${esc(p.summary)}</p>
+          <div class="pj-foot"><span class="pj-stack">${esc(p.stack)}</span><span class="pj-tap">Details ↻</span></div>
         </div>
-        <div class="face back">
+        <div class="pj-face pj-back">
           <h3>${esc(p.title)}</h3>
           <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          ${p.metrics ? tags(p.tags) : ""}
-          ${links(p.links)}
-          <div class="tap">Tap to go back ↻</div>
+          <div class="pj-foot">${p.links ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : "<span></span>"}<span class="pj-tap">Back ↻</span></div>
         </div>
       </div>
-    </article>`;
-  projs.sort((a, b) => (b.metrics ? 1 : 0) - (a.metrics ? 1 : 0));
-  $("#projectGrid").innerHTML = `<div class="flips">${projs.map(flipCard).join("")}</div>`;
+    </article>`).join("")}</div>`;
   function fitFlips() {
-    const cards = [...document.querySelectorAll(".flip")];
+    const cards = [...document.querySelectorAll(".pj")];
     cards.forEach((c) => (c.style.height = "1px"));
-    const need = cards.map((c) => Math.max(...[...c.querySelectorAll(".face")].map((f) => f.scrollHeight)));
+    const need = cards.map((c) => Math.max(...[...c.querySelectorAll(".pj-face")].map((f) => f.scrollHeight)));
     const rows = {};
     cards.forEach((c, i) => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(i); });
-    Object.values(rows).forEach((idx) => { const h = Math.max(...idx.map((i) => need[i])) + 8; idx.forEach((i) => (cards[i].style.height = h + "px")); });
+    Object.values(rows).forEach((idx) => { const h = Math.max(...idx.map((i) => need[i])) + 4; idx.forEach((i) => (cards[i].style.height = h + "px")); });
   }
   addEventListener("load", fitFlips); addEventListener("resize", fitFlips);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFlips);
   setTimeout(fitFlips, 0);
-  document.querySelectorAll(".flip").forEach((c) => {
+  document.querySelectorAll(".pj").forEach((c) => {
     const toggle = () => c.classList.toggle("flipped");
     c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
