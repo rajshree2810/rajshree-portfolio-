@@ -140,27 +140,9 @@
   $("#interestGrid").innerHTML = S.interests.map((i) => `
     <div class="int reveal">${DECO[i.title] || ""}<div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
 
-  /* About: typing code card */
-  const jobNow = S.timeline.find((t) => t.type === "education" && isCurrent(t));
-  const skillsShort = ["Python", "Databricks", "PySpark", "LLMs"];
-  const TL = [
-    [`<s class="k">rajshree</s> = {`, "rajshree = {"],
-    [`  <s class="a">"role"</s>: <s class="v">"Software & Data Engineer"</s>,`, `  "role": "Software & Data Engineer",`],
-    [`  <s class="a">"studying"</s>: <s class="v">"M.Tech, Smart Manufacturing @ IISc"</s>,`, `  "studying": "M.Tech, Smart Manufacturing @ IISc",`],
-    [`  <s class="a">"stack"</s>: [${skillsShort.map((x) => `<s class="v">"${x}"</s>`).join(", ")}],`, `  "stack": [${skillsShort.map((x) => `"${x}"`).join(", ")}],`],
-    [`  <s class="a">"published"</s>: <s class="v">"IEEE TENCON 2023"</s>,`, `  "published": "IEEE TENCON 2023",`],
-    [`  <s class="a">"hobby"</s>: <s class="v">"painting"</s>`, `  "hobby": "painting"`],
-    [`}`, `}`]
-  ];
-  $("#term").innerHTML = `<div class="term-bar"><i></i><i></i><i></i><span>about.py</span></div><div class="term-body">${TL.map(([h, plain], k) => `<div class="ln" style="--n:${plain.length};animation-delay:${0.2 + k * 0.55}s">${h}</div>`).join("")}</div>`;
-
   /* Education: animated path */
   const ms = [["Jul 2019", "Joined VNIT, Nagpur"], ["May 2023", "Completed B.Tech"], ["Jul 2023", "Joined CGI"], ["Jul 2026", "M.Tech at IISc", true]];
   $("#path").innerHTML = `<div class="path-line"><div class="path-fill"></div></div>` + ms.map(([d, t, cur], k) => `<div class="pn ${cur ? "cur" : ""}" style="--d:${0.4 + k * 0.55}s"><i></i><b>${d}</b><span>${t}</span></div>`).join("");
-
-  /* Experience: data flow */
-  const flow = [["☁️", "Azure data"], ["🔥", "Databricks + PySpark"], ["🧠", "ML models + LLMs"], ["📱", "PowerApps + SharePoint"]];
-  $("#pipe").innerHTML = `<div class="pipe-t">How I work with data</div><div class="pipe-row">` + flow.map(([ic, t], k) => `<div class="pp"><span class="pp-ic">${ic}</span><b>${t}</b></div>${k < flow.length - 1 ? '<div class="pp-arrow"><i></i></div>' : ""}`).join("") + `</div>`;
 
   /* Publication: copy DOI */
   const pl = $(".pub-card .links");
