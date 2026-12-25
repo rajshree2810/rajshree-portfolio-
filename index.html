@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rajshree Khandare | Data, ML & Smart Manufacturing</title>
+  <meta name="description" content="Portfolio of Rajshree Khandare: data engineer, ML enthusiast and M.Tech student in Smart Manufacturing at IISc." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header id="nav">
+    <a href="#home" class="logo">R<span>K</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#publications">Publications</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1 id="heroName"></h1>
+        <h2 class="typed"><span id="typed"></span><span class="cursor">|</span></h2>
+        <p id="tagline" class="lead"></p>
+        <div class="cta">
+          <a href="#projects" class="btn primary">View my work</a>
+          <a href="#contact" class="btn ghost">Get in touch</a>
+          <a id="resumeBtn" href="#" class="btn ghost" hidden>Resume ↓</a>
+        </div>
+        <div class="socials" id="heroSocials"></div>
+      </div>
+      <div class="hero-photo">
+        <div class="ring"></div>
+        <img src="assets/iisc.jpg" alt="Rajshree at the IISc main building" />
+        <span class="chip c1">🎓 IISc Bangalore</span>
+        <span class="chip c2">📊 Data &amp; ML</span>
+        <span class="chip c3">🎨 Painter</span>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint">scroll ↓</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="title reveal">About <span>me</span></h2>
+      <div class="about-grid">
+        <div class="about-img reveal"><img src="assets/garden.jpg" alt="Rajshree portrait" /></div>
+        <div class="reveal">
+          <div id="aboutText"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY / TIMELINE -->
+  <section id="journey" class="section dark">
+    <div class="container">
+      <h2 class="title reveal">My <span>journey</span></h2>
+      <p class="sub reveal">Education and experience, newest first. Click a card to expand.</p>
+      <div class="filters reveal" data-target="timeline">
+        <button class="active" data-f="all">All</button>
+        <button data-f="work">Experience</button>
+        <button data-f="education">Education</button>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="title reveal">Featured <span>projects</span></h2>
+      <div class="filters reveal" data-target="projectGrid">
+        <button class="active" data-f="all">All</button>
+        <button data-f="ml">ML &amp; AI</button>
+        <button data-f="design">Design &amp; Robotics</button>
+        <button data-f="data">Data</button>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section dark">
+    <div class="container">
+      <h2 class="title reveal">Skills &amp; <span>tools</span></h2>
+      <div class="skills" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="section">
+    <div class="container">
+      <h2 class="title reveal">Publications</h2>
+      <div class="pubs" id="pubList"></div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" class="section dark">
+    <div class="container">
+      <h2 class="title reveal">Interests &amp; <span>hobbies</span></h2>
+      <div class="interest-grid" id="interestGrid"></div>
+      <h3 class="subtitle reveal">Moments</h3>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container contact">
+      <h2 class="title reveal">Let's <span>connect</span></h2>
+      <p class="sub reveal">Open to opportunities in GenAI, deep learning, ML and data engineering.</p>
+      <div class="cta center reveal" id="contactBtns"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Rajshree Khandare. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <div id="lightbox"><button id="lbClose">✕</button><img alt="" /><p></p></div>
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
