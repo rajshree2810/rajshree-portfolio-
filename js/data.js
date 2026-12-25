@@ -31,7 +31,7 @@ window.SITE = {
   links: {
     email: "rajshreekhandare2810@gmail.com",
     github: "https://github.com/rajshree2810",
-    linkedin: "",                               // TODO: paste your LinkedIn URL
+    linkedin: "https://www.linkedin.com/in/rajshree-khandare-428b7b1b3",
     resume: ""                                  // TODO: e.g. "assets/resume.pdf" (put the PDF in /assets)
   },
 
@@ -144,7 +144,7 @@ window.SITE = {
       status: "Sep 2023",
       desc: "A rental platform for tools and equipment with Razorpay payments, using a Spring Boot backend for user operations and MongoDB for storage.",
       tags: ["Java", "Spring Boot", "MongoDB", "Razorpay"],
-      link: "https://github.com/rajshree2810/Rent_Hub"
+      link: ""
     },
     {
       title: "Home Automation with Google Assistant",
@@ -152,7 +152,7 @@ window.SITE = {
       status: "Sep 2021",
       desc: "ESP32-based home automation controlled by Google Assistant, using Sinric Pro.",
       tags: ["Arduino", "ESP32", "IoT"],
-      link: "https://github.com/rajshree2810/home-automation"
+      link: "https://youtu.be/uH_uPQNYnF0"
     }
   ],
 
@@ -163,7 +163,10 @@ window.SITE = {
     { group: "Data Engineering", items: ["Databricks", "Azure", "Apache Spark", "Hive Metastore", "Palantir Foundry", "Data Pipelines"] },
     { group: "Databases", items: ["MySQL", "MongoDB"] },
     { group: "Tools", items: ["GitHub", "Google Colab", "PowerApps", "SharePoint"] },
-    { group: "Certifications", items: ["Neural Networks and Deep Learning (Coursera)", "Structuring Machine Learning Projects (Coursera)"] }
+    { group: "Certifications", items: [
+      { t: "Neural Networks and Deep Learning (Coursera)", url: "https://coursera.org/share/d4edf4e53cae8a74d67b2a339cacb9f1" },
+      { t: "Structuring Machine Learning Projects (Coursera)", url: "https://coursera.org/share/d399f18ccd745c09c0ff5ba696fe5d36" }
+    ] }
   ],
 
   /* Leave empty [] to hide the section */

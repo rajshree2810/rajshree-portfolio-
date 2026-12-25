@@ -58,12 +58,12 @@
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
       ${tags(p.tags)}
-      ${p.link ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">View project →</a>` : ""}
+      ${p.link ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">View →</a>` : ""}
     </article>`).join("");
 
   /* ---------- Skills ---------- */
   $("#skillGrid").innerHTML = S.skills.map((g) => `
-    <div class="skill-box reveal"><h3>${esc(g.group)}</h3><div class="pills">${g.items.map((i) => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+    <div class="skill-box reveal"><h3>${esc(g.group)}</h3><div class="pills">${g.items.map((i) => i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener"><span>${esc(i.t)} ↗</span></a>` : `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
 
   /* ---------- Publications ---------- */
   if (!S.publications.length) $("#publications").remove();
