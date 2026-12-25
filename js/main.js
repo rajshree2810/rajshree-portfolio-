@@ -40,7 +40,7 @@
   /* ---------- Timeline ---------- */
   $("#timeline").innerHTML = S.timeline.map((t, i) => `
     <div class="t-item reveal" data-type="${t.type}" style="transition-delay:${i * 80}ms">
-      <div class="t-dot">${t.type === "work" ? "💼" : "🎓"}</div>
+      <div class="t-dot">${{ work: "💼", research: "📄", education: "🎓" }[t.type]}</div>
       <div class="t-card ${i < 2 ? "open" : ""}">
         <span class="t-period">${esc(t.period)}</span>
         <h3>${esc(t.title)}</h3>
