@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body>
   <div id="progress"></div>
@@ -61,6 +61,7 @@
         <div>
           <div id="aboutText" class="about"></div>
           <div class="facts" id="facts"></div>
+          <div class="term reveal" id="term"></div>
         </div>
       </div>
     </div>
@@ -69,6 +70,7 @@
   <section id="education" class="section alt">
     <div class="wrap">
       <h2 class="title">Education</h2>
+      <div class="path reveal" id="path"></div>
       <div class="edu" id="tlEducation"></div>
     </div>
   </section>
@@ -77,6 +79,7 @@
     <div class="wrap">
       <h2 class="title">Experience</h2>
       <div id="tlWork"></div>
+      <div class="pipe reveal" id="pipe"></div>
     </div>
   </section>
 
@@ -109,6 +112,7 @@
   </section>
 
   <section id="contact" class="contact">
+    <span class="plane">✈️</span>
     <div class="wrap">
       <h2 class="title light">Get in touch</h2>
       <p class="lead2">Open to opportunities in GenAI, deep learning, ML and data engineering. <span class="wave">👋</span></p>
@@ -118,9 +122,10 @@
   </section>
 
   <footer><p>© <span id="year"></span> Rajshree Khandare</p></footer>
+  <div id="toast"></div>
   <button id="toTop" aria-label="Back to top">↑</button>
 
-  <script src="js/data.js?v=10"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

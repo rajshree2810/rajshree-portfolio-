@@ -104,7 +104,7 @@
     const p = projs[i];
     $("#showPanel").innerHTML = `
       <div class="sp-main">
-        <div class="sp-head"><span class="sp-date">${esc(p.period)}</span><h3>${esc(p.title)}</h3><div class="sp-stack">${esc(p.org)}</div></div>
+        <div class="sp-head"><span class="sp-date">${esc(p.period)}</span>${p.links && p.links.some((l) => /live/i.test(l.t)) ? '<span class="live"><i></i>LIVE DEMO</span>' : ""}<h3>${esc(p.title)}</h3><div class="sp-stack">${esc(p.org)}</div></div>
         <p class="sp-sum">${esc(p.summary)}</p>
         <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${links(p.links)}
@@ -126,13 +126,60 @@
   const SYM = [["{ }", 3, 12], ["AI", 20, 86], ["</>", 36, 8], ["∑", 50, 87], ["01", 62, 6], ["λ", 78, 88], ["SQL", 91, 10], ["∇", 95, 72]];
   $("#symbols").innerHTML = SYM.map(([s, l, t], i) => `<span style="left:${l}%;top:${t}%;animation-delay:${i * 0.9}s;font-size:${16 + (i % 3) * 8}px">${s}</span>`).join("");
 
-  /* Skills */
+  /* Skills: icons + staggered pop-in */
+  const SI = { Languages: "🐍", "Generative AI": "✨", "Machine & Deep Learning": "🧠", "Data Engineering": "🗄️", Databases: "🛢️", Tools: "🧰", Certifications: "🎓" };
   $("#skillGrid").innerHTML = S.skills.map((g) => `
-    <div class="skill reveal"><h3>${esc(g.group)}</h3><div class="pills">${g.items.map((i) => i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.t)} ↗</a>` : `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+    <div class="skill reveal"><h3><span class="sk-ic">${SI[g.group] || "•"}</span>${esc(g.group)}</h3><div class="pills">${g.items.map((i, k) => i.url ? `<a style="--i:${k}" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.t)} ↗</a>` : `<span style="--i:${k}">${esc(i)}</span>`).join("")}</div></div>`).join("");
 
-  /* Interests */
+  /* Interests: each card gets its own little animation */
+  const DECO = {
+    Painting: '<div class="deco paint"><i></i><i></i><i></i><i></i><i></i></div>',
+    "AI & Machine Learning": '<div class="deco net"><i></i><i></i><i></i><b></b><b></b></div>',
+    "Smart Manufacturing": '<div class="deco gear">⚙️</div>'
+  };
   $("#interestGrid").innerHTML = S.interests.map((i) => `
-    <div class="int reveal"><div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
+    <div class="int reveal">${DECO[i.title] || ""}<div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
+
+  /* About: typing code card */
+  const jobNow = S.timeline.find((t) => t.type === "education" && isCurrent(t));
+  const skillsShort = ["Python", "Databricks", "PySpark", "LLMs"];
+  const TL = [
+    [`<s class="k">rajshree</s> = {`, "rajshree = {"],
+    [`  <s class="a">"role"</s>: <s class="v">"Software & Data Engineer"</s>,`, `  "role": "Software & Data Engineer",`],
+    [`  <s class="a">"studying"</s>: <s class="v">"M.Tech, Smart Manufacturing @ IISc"</s>,`, `  "studying": "M.Tech, Smart Manufacturing @ IISc",`],
+    [`  <s class="a">"stack"</s>: [${skillsShort.map((x) => `<s class="v">"${x}"</s>`).join(", ")}],`, `  "stack": [${skillsShort.map((x) => `"${x}"`).join(", ")}],`],
+    [`  <s class="a">"published"</s>: <s class="v">"IEEE TENCON 2023"</s>,`, `  "published": "IEEE TENCON 2023",`],
+    [`  <s class="a">"hobby"</s>: <s class="v">"painting"</s>`, `  "hobby": "painting"`],
+    [`}`, `}`]
+  ];
+  $("#term").innerHTML = `<div class="term-bar"><i></i><i></i><i></i><span>about.py</span></div><div class="term-body">${TL.map(([h, plain], k) => `<div class="ln" style="--n:${plain.length};animation-delay:${0.2 + k * 0.55}s">${h}</div>`).join("")}</div>`;
+
+  /* Education: animated path */
+  const ms = [["Jul 2019", "Joined VNIT, Nagpur"], ["May 2023", "Completed B.Tech"], ["Jul 2023", "Joined CGI"], ["Jul 2026", "M.Tech at IISc", true]];
+  $("#path").innerHTML = `<div class="path-line"><div class="path-fill"></div></div>` + ms.map(([d, t, cur], k) => `<div class="pn ${cur ? "cur" : ""}" style="--d:${0.4 + k * 0.55}s"><i></i><b>${d}</b><span>${t}</span></div>`).join("");
+
+  /* Experience: data flow */
+  const flow = [["☁️", "Azure data"], ["🔥", "Databricks + PySpark"], ["🧠", "ML models + LLMs"], ["📱", "PowerApps + SharePoint"]];
+  $("#pipe").innerHTML = `<div class="pipe-t">How I work with data</div><div class="pipe-row">` + flow.map(([ic, t], k) => `<div class="pp"><span class="pp-ic">${ic}</span><b>${t}</b></div>${k < flow.length - 1 ? '<div class="pp-arrow"><i></i></div>' : ""}`).join("") + `</div>`;
+
+  /* Publication: copy DOI */
+  const pl = $(".pub-card .links");
+  if (pl) pl.insertAdjacentHTML("beforeend", '<button class="copy" data-copy="10.1109/TENCON58879.2023.10322530" data-msg="DOI copied">Copy DOI</button>');
+  /* Contact: copy email */
+  if (L.email) $("#contactBtns").insertAdjacentHTML("beforeend", `<button class="btn ghost copy" data-copy="${esc(L.email)}" data-msg="Email copied">Copy email</button>`);
+  const toast = $("#toast");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    const done = () => { toast.textContent = "✓ " + b.dataset.msg; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(done, done);
+  });
+
+  /* Projects: auto-rotate until the visitor interacts */
+  const show = $(".show"); show.classList.add("auto");
+  const tabs = [...document.querySelectorAll(".tab")];
+  const select = (i) => { tabs.forEach((x) => x.classList.remove("on")); tabs[i].classList.add("on"); renderProj(i); };
+  tabs.forEach((b) => b.addEventListener("click", () => show.classList.remove("auto")));
+  tabs.forEach((b, i) => b.addEventListener("animationend", (e) => { if (e.animationName === "tabfill" && show.classList.contains("auto")) select((i + 1) % tabs.length); }));
 
   /* Scroll behaviour */
   const nav = $("#nav"), prog = $("#progress"), top = $("#toTop");
