@@ -222,3 +222,20 @@ footer{background:#07152b;color:#8fa3c4;text-align:center;padding:16px;font-size
 .flip.wide .face.back .links a:hover{background:var(--orange);color:#fff}
 @media(max-width:1000px){.flips{grid-template-columns:repeat(2,1fr)}.flip.wide{grid-column:span 2}}
 @media(max-width:860px){.flips{grid-template-columns:1fr}.flip.wide{grid-column:auto}.flip.wide .metrics{grid-template-columns:repeat(2,1fr)}.flip{height:auto;min-height:300px}}
+
+/* ---- v5: about photo, tighter cards ---- */
+.about-grid{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center}
+.about-photo{position:relative;width:240px}
+.about-photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:16px;background:var(--grad);z-index:0}
+.about-photo img{position:relative;z-index:1;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 10px 24px rgba(11,31,63,.15)}
+.about p{font-size:.98rem;line-height:1.7;color:var(--ink);opacity:.82;max-width:none}
+.flip{height:auto}
+.face{padding:16px 18px}
+.sum{font-size:.88rem}
+.face.back ul{font-size:.8rem}.flip.wide .face.back ul{font-size:.84rem}
+.edu{align-items:start}
+.edu-card{padding:20px 22px}
+@media(max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:26px}
+  .about-photo{width:190px;margin:0 auto 10px}
+}

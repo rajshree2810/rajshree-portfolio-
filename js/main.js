@@ -103,6 +103,17 @@
     </article>`;
   projs.sort((a, b) => (b.metrics ? 1 : 0) - (a.metrics ? 1 : 0));
   $("#projectGrid").innerHTML = `<div class="flips">${projs.map(flipCard).join("")}</div>`;
+  function fitFlips() {
+    const cards = [...document.querySelectorAll(".flip")];
+    cards.forEach((c) => (c.style.height = "1px"));
+    const need = cards.map((c) => Math.max(...[...c.querySelectorAll(".face")].map((f) => f.scrollHeight)));
+    const rows = {};
+    cards.forEach((c, i) => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(i); });
+    Object.values(rows).forEach((idx) => { const h = Math.max(...idx.map((i) => need[i])) + 8; idx.forEach((i) => (cards[i].style.height = h + "px")); });
+  }
+  addEventListener("load", fitFlips); addEventListener("resize", fitFlips);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFlips);
+  setTimeout(fitFlips, 0);
   document.querySelectorAll(".flip").forEach((c) => {
     const toggle = () => c.classList.toggle("flipped");
     c.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });

@@ -16,9 +16,10 @@ window.SITE = {
     "I build data pipelines, ML models and LLM-powered tools, and I'm now exploring how AI meets smart manufacturing at IISc.",
 
   about: [
-    "I'm a software engineer turned M.Tech student, with three years at CGI building data pipelines, ML models and LLM-powered tools for a client-facing dispatch optimization project.",
-    "I'm now pursuing my M.Tech in Smart Manufacturing at the Indian Institute of Science, Bangalore, combining data, AI and engineering design.",
-    "I've co-authored a paper at IEEE TENCON 2023 on vision transformers, and I enjoy shipping end-to-end projects, from a model to a live demo. Outside work, I paint."
+    "I am a software and data engineer with three years of experience at CGI, where I built machine learning models, data pipelines and LLM-powered tools for a client-facing dispatch optimization project.",
+    "I am now pursuing my M.Tech in Smart Manufacturing at the Indian Institute of Science, Bengaluru, where I am learning to apply data and AI to engineering and manufacturing problems.",
+    "My work spans Databricks and Azure pipelines, AutoML and vision transformers, and in 2023 I co-authored a paper on hierarchical food classification at IEEE TENCON. I enjoy taking an idea all the way from a model to something people can use, like my Complaint Triage project, which runs live in the browser.",
+    "I am looking for opportunities in GenAI, deep learning, machine learning and data engineering. Outside work, I paint."
   ],
 
   location: "Bengaluru, Karnataka",
@@ -120,7 +121,7 @@ window.SITE = {
       org: "Visvesvaraya National Institute of Technology (VNIT)",
       place: "Nagpur, Maharashtra",
       points: [],
-      tags: ["Electronics & Communication"]
+      tags: []
     }
   ],
 
