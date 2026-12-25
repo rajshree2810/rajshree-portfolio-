@@ -72,12 +72,13 @@
   <section id="journey" class="section dark">
     <div class="container">
       <h2 class="title reveal">My <span>journey</span></h2>
-      <p class="sub reveal">Education and experience, newest first. Click a card to expand.</p>
+      <p class="sub reveal">Education, experience, projects and publication in one timeline, sorted by start date (newest first). Click a card to expand.</p>
       <div class="filters reveal" data-target="timeline">
         <button class="active" data-f="all">All</button>
         <button data-f="work">Experience</button>
         <button data-f="education">Education</button>
-        <button data-f="research">Publication</button>
+        <button data-f="project">Projects</button>
+        <button data-f="publication">Publication</button>
       </div>
       <div class="timeline" id="timeline"></div>
     </div>
@@ -86,14 +87,8 @@
   <!-- PROJECTS -->
   <section id="projects" class="section">
     <div class="container">
-      <h2 class="title reveal">Featured <span>projects</span></h2>
-      <div class="filters reveal" data-target="projectGrid">
-        <button class="active" data-f="all">All</button>
-        <button data-f="ml">ML &amp; AI</button>
-        <button data-f="data">Data</button>
-        <button data-f="design">Design &amp; Robotics</button>
-        <button data-f="software">Software &amp; IoT</button>
-      </div>
+      <h2 class="title reveal">Projects</h2>
+      <p class="sub reveal">Newest first.</p>
       <div class="grid" id="projectGrid"></div>
     </div>
   </section>
@@ -129,6 +124,7 @@
     <div class="container contact">
       <h2 class="title reveal">Let's <span>connect</span></h2>
       <p class="sub reveal">Open to opportunities in GenAI, deep learning, ML and data engineering.</p>
+      <p class="sub reveal" id="loc"></p>
       <div class="cta center reveal" id="contactBtns"></div>
     </div>
   </section>

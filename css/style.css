@@ -182,3 +182,19 @@ footer{background:var(--navy);color:#9fb4d6;text-align:center;padding:26px;font-
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 [hidden]{display:none!important}
+
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.t-top .t-period{margin-bottom:0}
+.t-type{font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid}
+.t-type.work{color:#7fd1ff;border-color:#7fd1ff}.t-type.education{color:var(--yellow);border-color:var(--yellow)}
+.t-type.project{color:#ff9d5c;border-color:#ff9d5c}.t-type.publication{color:#b9f0a6;border-color:#b9f0a6}
+.place{font-size:.82rem;color:#9fb4d6;margin-bottom:6px}
+.t-card.static{cursor:default}.t-card.static:hover{transform:none}
+.t-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.t-links a{font-size:.8rem;font-weight:600;padding:5px 14px;border-radius:20px;background:var(--grad);color:var(--navy)}
+.t-links a:hover{filter:brightness(1.08)}
+.card-list{margin:6px 0 12px 18px;color:var(--muted);font-size:.9rem}.card-list li{margin-bottom:6px}
+.stack{font-size:.82rem;font-weight:600;color:var(--orange);margin-bottom:8px}
+.pills a{display:inline-block}
+.pub .card-list{margin-top:8px}
+.card .t-links{margin-top:auto}

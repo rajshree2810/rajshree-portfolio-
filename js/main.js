@@ -8,6 +8,7 @@
   const [first, ...rest] = S.name.split(" ");
   $("#heroName").innerHTML = `${esc(first)} <span>${esc(rest.join(" "))}</span>`;
   $("#tagline").textContent = S.tagline;
+  $("#loc").textContent = "📍 " + S.location;
   $("#year").textContent = new Date().getFullYear();
 
   // typing effect
@@ -38,27 +39,34 @@
   $("#stats").innerHTML = S.stats.map((s) => `<div class="stat"><b data-n="${s.value}" data-s="${s.suffix}">0</b><small>${esc(s.label)}</small></div>`).join("");
 
   /* ---------- Timeline ---------- */
+  const ICON = { work: "💼", education: "🎓", project: "🛠️", publication: "📄" };
+  const LABEL = { work: "Experience", education: "Education", project: "Project", publication: "Publication" };
+  const linkBtns = (ls) => (ls && ls.length ? `<div class="t-links">${ls.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.t)} ↗</a>`).join("")}</div>` : "");
   $("#timeline").innerHTML = S.timeline.map((t, i) => `
-    <div class="t-item reveal" data-type="${t.type}" style="transition-delay:${i * 80}ms">
-      <div class="t-dot">${{ work: "💼", research: "📄", education: "🎓" }[t.type]}</div>
-      <div class="t-card ${i < 2 ? "open" : ""}">
-        <span class="t-period">${esc(t.period)}</span>
+    <div class="t-item reveal" data-type="${t.type}" style="transition-delay:${i * 60}ms">
+      <div class="t-dot">${ICON[t.type]}</div>
+      <div class="t-card ${t.points.length && i < 3 ? "open" : ""} ${t.points.length ? "" : "static"}">
+        <div class="t-top"><span class="t-period">${esc(t.period)}</span><span class="t-type ${t.type}">${LABEL[t.type]}</span></div>
         <h3>${esc(t.title)}</h3>
         <div class="org">${esc(t.org)}</div>
-        <div class="t-more"><ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>${tags(t.tags)}</div>
-        <div class="t-hint">click to expand / collapse</div>
+        ${t.place ? `<div class="place">📍 ${esc(t.place)}</div>` : ""}
+        <div class="t-more">${t.points.length ? `<ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${tags(t.tags)}${linkBtns(t.links)}</div>
+        ${t.points.length ? '<div class="t-hint">click to expand / collapse</div>' : ""}
       </div>
     </div>`).join("");
-  document.querySelectorAll(".t-card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("open")));
+  document.querySelectorAll(".t-card:not(.static)").forEach((c) => c.addEventListener("click", () => c.classList.toggle("open")));
 
-  /* ---------- Projects ---------- */
-  $("#projectGrid").innerHTML = S.projects.map((p) => `
-    <article class="card reveal" data-type="${p.category}">
-      <span class="status">${esc(p.status)}</span>
+  /* ---------- Projects (resume projects + extras, newest first) ---------- */
+  const projs = S.timeline.filter((t) => t.type === "project").map((t) => ({ title: t.title, period: t.period, status: t.org, points: t.points, tags: t.tags, links: t.links }))
+    .concat(S.extraProjects.map((p) => ({ title: p.title, period: p.period, status: p.status, points: p.points, tags: p.tags })));
+  $("#projectGrid").innerHTML = projs.map((p) => `
+    <article class="card reveal">
+      <span class="status">${esc(p.period)}</span>
       <h3>${esc(p.title)}</h3>
-      <p>${esc(p.desc)}</p>
+      <div class="stack">${esc(p.status)}</div>
+      <ul class="card-list">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${tags(p.tags)}
-      ${p.link ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">View →</a>` : ""}
+      ${p.links ? `<div class="t-links dark-links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : ""}
     </article>`).join("");
 
   /* ---------- Skills ---------- */
@@ -70,7 +78,7 @@
   else {
     $("#pubList").innerHTML = S.publications.map((p) => `
       <div class="pub reveal"><div class="yr">${esc(p.year)}</div>
-      <div><h3>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3><p>${esc(p.venue)}</p></div></div>`).join("");
+      <div><h3>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3><p>${esc(p.venue)}</p>${p.points ? `<ul class="card-list">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`).join("");
   }
 
   /* ---------- Interests & gallery ---------- */
