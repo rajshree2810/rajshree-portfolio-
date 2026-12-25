@@ -261,3 +261,15 @@ footer{background:#07152b;color:#8fa3c4;text-align:center;padding:16px;font-size
   .avatar{width:170px;height:170px}
   .tag{font-size:.68rem;padding:4px 10px}.t1{left:-6px}.t2{right:-10px}.t3{left:-12px}.t4{right:4px}
 }
+
+/* ---- v7: original-style hero photo, minimal education ---- */
+.hero-grid{grid-template-columns:1fr 300px}
+.hero-photo{position:relative;width:260px;margin:auto;animation:lev2 6s ease-in-out infinite}
+@keyframes lev2{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-photo .ring{position:absolute;inset:-14px;border-radius:30px;background:var(--grad);transform:rotate(6deg);z-index:1;opacity:.92}
+.hero-photo img{position:relative;z-index:2;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;border:5px solid #fff;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.edu{grid-template-columns:1fr 1fr}
+.edu-card.now{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--orange);box-shadow:none}
+.edu-card.now h3{color:var(--navy)}.edu-card.now .org{color:var(--orange)}.edu-card.now .place{color:var(--muted)}.edu-card.now .edu-year{color:var(--orange)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo{order:-1;width:190px;margin-bottom:10px}.edu{grid-template-columns:1fr}}
+.edu{align-items:stretch}

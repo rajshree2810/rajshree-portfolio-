@@ -54,11 +54,8 @@ window.SITE = {
       title: "Master of Technology in Smart Manufacturing",
       org: "Indian Institute of Science (IISc)",
       place: "Bengaluru, Karnataka",
-      points: [
-        "Coursework across Creative Engineering Design, Digital Manufacturing and Operations Management.",
-        "Design projects include a robotic-arm water dispenser and a team chair model."
-      ],
-      tags: ["Smart Manufacturing", "Digital Manufacturing", "Design"]
+      points: [],
+      tags: []
     },
     {
       type: "publication",
