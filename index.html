@@ -4,128 +4,108 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rajshree Khandare | Data, ML & Smart Manufacturing</title>
-  <meta name="description" content="Portfolio of Rajshree Khandare: data engineer, ML enthusiast and M.Tech student in Smart Manufacturing at IISc." />
+  <meta name="description" content="Portfolio of Rajshree Khandare: software and data engineer, M.Tech student in Smart Manufacturing at IISc." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="progress"></div>
 
   <header id="nav">
-    <a href="#home" class="logo">R<span>K</span></a>
-    <nav>
+    <a href="#home" class="logo">Rajshree<span>.</span></a>
+    <nav id="menu">
       <a href="#about">About</a>
-      <a href="#journey">Journey</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#publication">Publication</a>
       <a href="#skills">Skills</a>
-      <a href="#publications">Publications</a>
       <a href="#interests">Interests</a>
       <a href="#contact">Contact</a>
     </nav>
     <button id="menuBtn" aria-label="Menu">☰</button>
   </header>
 
-  <!-- HERO -->
   <section id="home" class="hero">
-    <div class="hero-bg"></div>
-    <div class="container hero-grid">
-      <div class="hero-text">
+    <div class="wrap hero-grid">
+      <div>
         <p class="eyebrow">Hello, I'm</p>
         <h1 id="heroName"></h1>
         <h2 class="typed"><span id="typed"></span><span class="cursor">|</span></h2>
         <p id="tagline" class="lead"></p>
         <div class="cta">
-          <a href="#projects" class="btn primary">View my work</a>
-          <a href="#contact" class="btn ghost">Get in touch</a>
+          <a href="#projects" class="btn primary">View projects</a>
+          <a href="#contact" class="btn ghost">Contact me</a>
           <a id="resumeBtn" href="#" class="btn ghost" hidden>Resume ↓</a>
         </div>
         <div class="socials" id="heroSocials"></div>
       </div>
-      <div class="hero-photo">
-        <div class="ring"></div>
-        <img src="assets/iisc.jpg" alt="Rajshree at the IISc main building" />
-      </div>
+      <div class="avatar"><img src="assets/iisc.jpg" alt="Rajshree Khandare" /></div>
     </div>
-      </section>
+  </section>
 
-  <!-- ABOUT -->
   <section id="about" class="section">
-    <div class="container">
-      <h2 class="title reveal">About <span>me</span></h2>
-      <div class="about-grid">
-        <div class="about-img reveal"><img src="assets/garden.jpg" alt="Rajshree portrait" /></div>
-        <div class="reveal">
-          <div id="aboutText"></div>
-          
-        </div>
-      </div>
+    <div class="wrap">
+      <h2 class="title">About</h2>
+      <div id="aboutText" class="about"></div>
+      <div class="facts" id="facts"></div>
     </div>
   </section>
 
-  <!-- JOURNEY / TIMELINE -->
-  <section id="journey" class="section dark">
-    <div class="container">
-      <h2 class="title reveal">My <span>journey</span></h2>
-      <p class="sub reveal">Education, experience, projects and publication in one timeline, sorted by start date (newest first). Click a card to expand.</p>
-      <div class="filters reveal" data-target="timeline">
-        <button class="active" data-f="all">All</button>
-        <button data-f="work">Experience</button>
-        <button data-f="education">Education</button>
-        <button data-f="project">Projects</button>
-        <button data-f="publication">Publication</button>
-      </div>
-      <div class="timeline" id="timeline"></div>
+  <section id="education" class="section alt">
+    <div class="wrap">
+      <h2 class="title">Education</h2>
+      <div class="tl" id="tlEducation"></div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2 class="title reveal">Projects</h2>
-      <p class="sub reveal">Newest first.</p>
+  <section id="experience" class="section">
+    <div class="wrap">
+      <h2 class="title">Experience</h2>
+      <div class="tl" id="tlWork"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section alt">
+    <div class="wrap">
+      <h2 class="title">Projects</h2>
       <div class="grid" id="projectGrid"></div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section dark">
-    <div class="container">
-      <h2 class="title reveal">Skills &amp; <span>tools</span></h2>
+  <section id="publication" class="section">
+    <div class="wrap">
+      <h2 class="title">Publication</h2>
+      <div class="tl" id="tlPub"></div>
+    </div>
+  </section>
+
+  <section id="skills" class="section alt">
+    <div class="wrap">
+      <h2 class="title">Technical skills</h2>
       <div class="skills" id="skillGrid"></div>
     </div>
   </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2 class="title reveal">Publications</h2>
-      <div class="pubs" id="pubList"></div>
+  <section id="interests" class="section">
+    <div class="wrap">
+      <h2 class="title">Interests</h2>
+      <div class="interests" id="interestGrid"></div>
     </div>
   </section>
 
-  <!-- INTERESTS -->
-  <section id="interests" class="section dark">
-    <div class="container">
-      <h2 class="title reveal">Interests &amp; <span>hobbies</span></h2>
-      <div class="interest-grid" id="interestGrid"></div>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="title light">Get in touch</h2>
+      <p class="lead2">Open to opportunities in GenAI, deep learning, ML and data engineering.</p>
+      <p class="loc" id="loc"></p>
+      <div class="cta center" id="contactBtns"></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="container contact">
-      <h2 class="title reveal">Let's <span>connect</span></h2>
-      <p class="sub reveal">Open to opportunities in GenAI, deep learning, ML and data engineering.</p>
-      <p class="sub reveal" id="loc"></p>
-      <div class="cta center reveal" id="contactBtns"></div>
-    </div>
-  </section>
-
-  <footer>
-    <p>© <span id="year"></span> Rajshree Khandare. Built with HTML, CSS and JavaScript.</p>
-  </footer>
+  <footer><p>© <span id="year"></span> Rajshree Khandare</p></footer>
   <button id="toTop" aria-label="Back to top">↑</button>
 
   <script src="js/data.js"></script>

@@ -155,7 +155,7 @@ window.SITE = {
   ],
 
   interests: [
-    { icon: "🎨", title: "Painting", text: "I paint small themed tiles, from cartoons to coffee quotes, and have sold them at a campus art stall.", image: "assets/art-stall.jpg" },
+    { icon: "🎨", title: "Painting", text: "I paint small themed tiles, from cartoons to coffee quotes, and have sold them at a campus art stall." },
     { icon: "🤖", title: "AI & Machine Learning", text: "Exploring GenAI, deep learning and how they can solve real problems." },
     { icon: "🏭", title: "Smart Manufacturing", text: "Interested in factories that sense, decide and adapt using data." }
   ]
