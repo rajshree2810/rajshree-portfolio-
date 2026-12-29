@@ -137,8 +137,8 @@
     "Smart Manufacturing": '<div class="deco gear">⚙️</div>'
   };
   $("#interestGrid").innerHTML = S.interests.map((i) => i.gallery ? `
-    <div class="int art reveal">${DECO[i.title] || ""}<div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>
-      <div class="art-row">${i.gallery.map((g, k) => `<button class="art-th" data-k="${k}" aria-label="View ${esc(g.title)}" title="${esc(g.title)}"><img src="${g.thumb}" alt="${esc(g.title)}" loading="lazy"></button>`).join("")}</div></div>
+    <div class="int art reveal">${DECO[i.title] || ""}<div class="art-body"><div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>
+      <div class="art-row">${i.gallery.map((g, k) => `<button class="art-th" data-k="${k}" aria-label="View ${esc(g.title)}" title="${esc(g.title)}"><img src="${g.thumb}" alt="${esc(g.title)}" loading="lazy"></button>`).join("")}</div>
     </div>` : `
     <div class="int reveal">${DECO[i.title] || ""}<div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
 

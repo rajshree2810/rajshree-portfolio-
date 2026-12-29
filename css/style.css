@@ -532,3 +532,16 @@ body.noscroll{overflow:hidden}
 .int.art .ic{margin:0}
 .int.art h3{margin:0}
 .int.art{flex-direction:row;flex-wrap:nowrap}.int.art>div:last-child{flex:1;min-width:0}
+
+/* v18: painting card: text left, framed thumbnails beside it */
+@media(min-width:1001px){.interests{grid-template-columns:repeat(2,1fr)}}
+.int.art{grid-column:1/-1;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:24px;padding:20px 26px}
+.int.art .art-body{display:flex;gap:14px;align-items:flex-start;flex:1;min-width:0}
+.int.art .art-body .ic{font-size:1.9rem;margin:0}
+.int.art h3{font-size:1.1rem;margin:0 0 4px}
+.int.art p{font-size:.95rem;line-height:1.6;max-width:520px}
+.int.art>div:last-child{flex:0 0 auto}
+.art-row{margin:0;flex-wrap:nowrap;gap:14px;align-items:center;justify-content:flex-end}
+.art-th{padding:4px}
+.art-th img{height:96px;border-width:3px}
+@media(max-width:560px){.int.art{gap:12px;padding:14px}.int.art .art-body .ic{font-size:1.5rem}.int.art h3{font-size:1rem}.int.art p{font-size:.82rem}.art-row{gap:8px}.art-th{padding:3px}.art-th img{height:64px;border-width:2px}}

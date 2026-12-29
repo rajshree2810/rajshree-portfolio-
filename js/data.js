@@ -157,7 +157,7 @@ window.SITE = {
     
     { icon: "🤖", title: "AI & Machine Learning", text: "Exploring GenAI, deep learning and how they can solve real problems." },
     { icon: "🏭", title: "Smart Manufacturing", text: "Interested in factories that sense, decide and adapt using data." },
-    { icon: "🎨", title: "Painting", text: "I paint on canvas in my free time. Tap a painting to view it.",
+    { icon: "🎨", title: "Painting", text: "I paint on canvas in my free time. It is how I switch off and play with colour. Tap a painting to view it full size.",
       gallery: [
         { src: "assets/art-floral.jpg", thumb: "assets/art-floral-t.jpg", title: "Floral crown" },
         { src: "assets/art-rama.jpg", thumb: "assets/art-rama-t.jpg", title: "Rama and the squirrel" }
