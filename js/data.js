@@ -75,12 +75,14 @@ window.SITE = {
       period: "September 2023",
       title: "Rental Platform for Tools and Equipment",
       summary: "Tool and equipment rental platform with Razorpay payments.",
-      org: "Java, Spring Boot, MongoDB",
+      org: "Java, Spring Boot, MongoDB, Angular",
       points: [
         "Rental platform for purchasing tools and equipment, integrated with Razorpay for payments.",
-        "Spring Boot backend for user operations and MongoDB for data storage."
+        "Spring Boot backend for user operations and MongoDB for data storage.",
+        "Angular front end, with a live demo on Vercel that runs on sample data."
       ],
-      tags: ["Java", "Spring Boot", "MongoDB", "Razorpay"]
+      tags: ["Java", "Spring Boot", "MongoDB", "Angular", "Razorpay"],
+      links: [{ t: "Live demo", url: "https://rent-hub-ten-lemon.vercel.app" }, { t: "GitHub", url: "https://github.com/rajshree2810/Rent_Hub" }]
     },
     {
       type: "work",
