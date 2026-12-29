@@ -507,3 +507,13 @@ body.noscroll{overflow:hidden}
 @media(max-width:520px){.lb .lb-n{position:absolute;bottom:14px}.lb .prev{left:20px}.lb .next{right:20px}}
 .lb .lb-x{position:absolute;top:14px;right:18px}
 @media(min-width:1001px){.interests{grid-template-columns:repeat(2,1fr)}}
+
+/* v16: framed canvas paintings */
+.art-row{gap:26px;align-items:flex-end}
+.art-th{padding:9px;border-radius:3px;background:linear-gradient(135deg,#e9b44c,#b9791e 45%,#f2cf7e 70%,#a96d17);box-shadow:0 10px 24px rgba(11,31,63,.28),inset 0 0 0 1px rgba(255,255,255,.35);overflow:visible}
+.art-th img{height:210px;border:7px solid #fffdf8;box-shadow:inset 0 0 6px rgba(0,0,0,.25);box-sizing:content-box}
+.art-th span{position:static;display:block;opacity:1;background:none;padding:7px 2px 0;font:600 .72rem Poppins,sans-serif;color:#fff8e6;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.art-th:hover,.art-th:focus-visible{transform:translateY(-6px) rotate(-1.2deg)}
+.lb img{border:10px solid #fffdf8;outline:8px solid #c9922e;border-radius:2px;box-sizing:border-box}
+@media(max-width:860px){.art-th img{height:170px}}
+@media(max-width:560px){.art-row{flex-wrap:nowrap;gap:14px}.art-th{padding:6px}.art-th img{height:150px;border-width:5px}.art-th span{font-size:.62rem}}
