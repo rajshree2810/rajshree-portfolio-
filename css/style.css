@@ -517,3 +517,18 @@ body.noscroll{overflow:hidden}
 .lb img{border:10px solid #fffdf8;outline:8px solid #c9922e;border-radius:2px;box-sizing:border-box}
 @media(max-width:860px){.art-th img{height:170px}}
 @media(max-width:560px){.art-row{flex-wrap:nowrap;gap:14px}.art-th{padding:6px}.art-th img{height:150px;border-width:5px}.art-th span{font-size:.62rem}}
+
+/* v17: painting is a normal tile with small framed thumbnails */
+@media(min-width:1001px){.interests{grid-template-columns:repeat(3,1fr)}}
+.int.art{grid-column:auto;display:flex;gap:inherit;align-items:flex-start;justify-content:flex-start;padding:inherit}
+.int.art .art-text{display:none}
+.art-row{display:flex;flex-wrap:nowrap;gap:10px;margin-top:10px;justify-content:flex-start;align-items:flex-end}
+.art-th{padding:3px;border-radius:2px}
+.art-th img{height:52px;border-width:2px;box-shadow:none}
+.art-th:hover,.art-th:focus-visible{transform:translateY(-3px) scale(1.08) rotate(-2deg)}
+@media(max-width:860px){.art-th img{height:52px}}
+@media(max-width:560px){.art-row{gap:10px}.art-th{padding:3px}.art-th img{height:52px;border-width:2px}}
+.int.art{gap:12px;padding:14px 16px}
+.int.art .ic{margin:0}
+.int.art h3{margin:0}
+.int.art{flex-direction:row;flex-wrap:nowrap}.int.art>div:last-child{flex:1;min-width:0}
