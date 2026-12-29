@@ -480,3 +480,30 @@ body{counter-reset:sec}
 .contact{padding-bottom:170px}
 .sky{position:absolute;left:0;bottom:0;width:100%;height:170px;z-index:1;pointer-events:none}
 @media(max-width:700px){.contact{padding-bottom:150px}.sky{height:150px}}
+
+/* v15: painting gallery + lightbox */
+.int.art{grid-column:1/-1;display:flex;gap:28px;align-items:center;justify-content:space-between;padding:22px 26px}
+.int.art .art-text{max-width:460px}
+.int.art .ic{margin-bottom:8px}
+.int.art h3{margin:0 0 6px}
+.art-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.art-th{all:unset;cursor:pointer;display:block;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(11,31,63,.22);transition:transform .3s,box-shadow .3s}
+.art-th img{display:block;height:200px;width:auto}
+.art-th span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:600 .78rem Poppins,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(11,31,63,.85));opacity:0;transition:opacity .25s}
+.art-th:hover,.art-th:focus-visible{transform:translateY(-5px) rotate(-1deg);box-shadow:0 14px 30px rgba(245,138,31,.35)}
+.art-th:hover span,.art-th:focus-visible span{opacity:1}
+.art-th:focus-visible{outline:3px solid #ffc233}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(7,18,38,.92);display:flex;align-items:center;justify-content:center;gap:12px;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;text-align:center;max-width:min(88vw,760px)}
+.lb img{max-width:100%;max-height:78vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:lbin .3s ease}
+.lb figcaption{margin-top:12px;color:#ffc233;font:600 1rem Poppins,sans-serif}
+.lb button{all:unset;cursor:pointer;color:#fff;font-size:2.4rem;line-height:1;padding:10px 14px;border-radius:50%;transition:background .2s,color .2s}
+.lb button:hover,.lb button:focus-visible{background:rgba(255,194,51,.2);color:#ffc233}
+.lb-x{position:absolute;top:14px;right:18px}
+body.noscroll{overflow:hidden}
+@keyframes lbin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:860px){.int.art{flex-direction:column;align-items:flex-start}.art-row{justify-content:flex-start}.art-th img{height:170px}}
+@media(max-width:520px){.lb .lb-n{position:absolute;bottom:14px}.lb .prev{left:20px}.lb .next{right:20px}}
+.lb .lb-x{position:absolute;top:14px;right:18px}
+@media(min-width:1001px){.interests{grid-template-columns:repeat(2,1fr)}}

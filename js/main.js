@@ -10,7 +10,6 @@
   const [first, ...rest] = S.name.split(" ");
   $("#heroName").innerHTML = `${esc(first)} <span>${esc(rest.join(" "))}</span>`;
   $("#tagline").textContent = S.tagline;
-  $("#year").textContent = new Date().getFullYear();
   $("#loc").textContent = "📍 " + S.location;
   let ri = 0, ci = 0, del = false;
   (function type() {
@@ -137,8 +136,26 @@
     "AI & Machine Learning": '<div class="deco net"><i></i><i></i><i></i><b></b><b></b></div>',
     "Smart Manufacturing": '<div class="deco gear">⚙️</div>'
   };
-  $("#interestGrid").innerHTML = S.interests.map((i) => `
+  $("#interestGrid").innerHTML = S.interests.map((i) => i.gallery ? `
+    <div class="int art reveal">${DECO[i.title] || ""}
+      <div class="art-text"><div class="ic">${i.icon}</div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>
+      <div class="art-row">${i.gallery.map((g, k) => `<button class="art-th" data-k="${k}" aria-label="View ${esc(g.title)}"><img src="${g.thumb}" alt="${esc(g.title)}" loading="lazy"><span>${esc(g.title)}</span></button>`).join("")}</div>
+    </div>` : `
     <div class="int reveal">${DECO[i.title] || ""}<div class="ic">${i.icon}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></div>`).join("");
+
+  /* Painting lightbox */
+  const gal = (S.interests.find((i) => i.gallery) || {}).gallery || [];
+  if (gal.length) {
+    const lb = document.createElement("div"); lb.className = "lb"; lb.hidden = true;
+    lb.innerHTML = '<button class="lb-x" aria-label="Close">×</button><button class="lb-n prev" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n next" aria-label="Next">›</button>';
+    document.body.appendChild(lb);
+    let cur = 0;
+    const open = (k) => { cur = (k + gal.length) % gal.length; lb.querySelector("img").src = gal[cur].src; lb.querySelector("img").alt = gal[cur].title; lb.querySelector("figcaption").textContent = gal[cur].title; lb.hidden = false; document.body.classList.add("noscroll"); };
+    const close = () => { lb.hidden = true; document.body.classList.remove("noscroll"); };
+    document.addEventListener("click", (e) => { const t = e.target.closest(".art-th"); if (t) open(+t.dataset.k); });
+    lb.addEventListener("click", (e) => { if (e.target.closest(".prev")) open(cur - 1); else if (e.target.closest(".next")) open(cur + 1); else if (!e.target.closest("img")) close(); });
+    document.addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") open(cur - 1); if (e.key === "ArrowRight") open(cur + 1); });
+  }
 
   /* Education: animated path */
   const ms = [["Jul 2019", "Joined VNIT, Nagpur"], ["May 2023", "Completed B.Tech"], ["Jul 2023", "Joined CGI"], ["Jul 2026", "M.Tech at IISc", true]];

@@ -16,8 +16,8 @@ window.SITE = {
     "I build data pipelines, ML models and LLM-powered tools, and I'm now exploring how AI meets smart manufacturing at IISc.",
 
   about: [
-    "I am a software and data engineer with three years of experience at CGI, where I built machine learning models, data pipelines and LLM-powered tools for a client-facing dispatch optimization project.",
-    "I am now pursuing my M.Tech in Smart Manufacturing at the Indian Institute of Science, Bengaluru, where I am learning to apply data and AI to engineering and manufacturing problems.",
+    "I am a Master's student at the Indian Institute of Science (IISc), Bengaluru, studying Smart Manufacturing and learning to apply data and AI to engineering and manufacturing problems.",
+    "Before this, I spent three years as a software and data engineer at CGI, building machine learning models, data pipelines and LLM-powered tools.",
     "My work spans Databricks and Azure pipelines, AutoML and vision transformers, and in 2023 I co-authored a paper on hierarchical food classification at IEEE TENCON. I enjoy taking an idea all the way from a model to something people can use, like my Complaint Triage project, which runs live in the browser.",
     "I am looking for opportunities in GenAI, deep learning, machine learning and data engineering. Outside work, I paint."
   ],
@@ -89,13 +89,13 @@ window.SITE = {
       org: "CGI - Consultant to Government and Industries",
       place: "Bengaluru, Karnataka",
       points: [
-        "Used Java Full Stack development during CGI's initial training program.",
-        "Used LLMs and prompt engineering to expand acronyms in job notes for a dispatch optimization project.",
-        "Built a machine learning model with H2O Driverless AI (AutoML) to predict job completion time.",
-        "Built data pipelines with Databricks, Azure and Spark DataFrames for a client-facing data engineering project.",
-        "Resolved incomplete jeopardy jobs using Databricks PySpark in a PowerApps solution built from scratch.",
-        "Designed a SharePoint List validation process so business users can update and verify job information.",
-        "Served as offshore Lead; received the Bronze Award for outstanding performance and client satisfaction."
+        "Trained in Java full-stack development during the company's initial training program.",
+        "Applied LLMs and prompt engineering to clean up and expand abbreviations in free-text records.",
+        "Built a predictive ML model with H2O Driverless AI (AutoML) for a time-estimation use case.",
+        "Built data pipelines with Databricks, Azure and Spark DataFrames.",
+        "Built a PySpark data-quality workflow on Databricks, delivered through a PowerApps app built from scratch.",
+        "Designed a SharePoint List validation process so business users can update and verify data.",
+        "Served as offshore Lead and received the Bronze Award for outstanding performance."
       ],
       highlights: ["Bronze Award", "Offshore Lead"],
       tags: ["Java Full Stack", "LLMs", "H2O Driverless AI", "Databricks", "Azure", "PySpark", "PowerApps", "SharePoint"]
@@ -154,7 +154,11 @@ window.SITE = {
   ],
 
   interests: [
-    { icon: "🎨", title: "Painting", text: "I paint small themed tiles, from cartoons to coffee quotes, and have sold them at a campus art stall." },
+    { icon: "🎨", title: "Painting", text: "I paint in my free time, from small themed tiles (cartoons, coffee quotes) that I have sold at a campus art stall to larger canvases. Tap a painting to view it.",
+      gallery: [
+        { src: "assets/art-floral.jpg", thumb: "assets/art-floral-t.jpg", title: "Floral crown" },
+        { src: "assets/art-rama.jpg", thumb: "assets/art-rama-t.jpg", title: "Rama and the squirrel" }
+      ] },
     { icon: "🤖", title: "AI & Machine Learning", text: "Exploring GenAI, deep learning and how they can solve real problems." },
     { icon: "🏭", title: "Smart Manufacturing", text: "Interested in factories that sense, decide and adapt using data." }
   ]
