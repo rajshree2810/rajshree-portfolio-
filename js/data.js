@@ -37,6 +37,21 @@ window.SITE = {
     {
       type: "project",
       period: "December 2026",
+      title: "CareGuard: Hospital Equipment Reliability Agent",
+      summary: "An agent that predicts which hospital machine fails next, finds similar real FDA failure reports, and drafts a work order for a human to approve.",
+      metrics: [{ v: "4", l: "RUL models" }, { v: "6/10", l: "top-risk caught" }, { v: "244", l: "tool calls, all ok" }, { v: "50", l: "assets in demo" }],
+      org: "Python, PyTorch, XGBoost, scikit-learn, openFDA, JavaScript",
+      points: [
+        "Remaining-life models (Ridge, XGBoost, 1D-CNN, LSTM) on NASA C-MAPSS. The LSTM scored best on the harder FD003 and FD004 sets, XGBoost on FD001 and FD002.",
+        "Tool-calling agent: forecasts life left, finds the drifting sensor, retrieves similar real FDA MAUDE malfunction reports, and drafts a work order with cited evidence. An engineer approves or rejects it.",
+        "Ranks assets better than an age-based schedule (6 of the 10 truly most-at-risk in its top 10, against 4). Hospital-style live dashboard on Vercel. C-MAPSS is an aircraft-engine stand-in for device data."
+      ],
+      tags: ["Agentic AI", "PyTorch", "Time series", "RAG", "Human-in-the-loop"],
+      links: [{ t: "Live demo", url: "https://careguard-tau.vercel.app" }, { t: "GitHub", url: "https://github.com/rajshree2810/careguard" }]
+    },
+    {
+      type: "project",
+      period: "December 2026",
       title: "Complaint Triage (NLP)",
       summary: "Classifies 65K consumer complaints at 85.3% accuracy, with a live in-browser demo.",
       metrics: [{ v: "65K", l: "complaints" }, { v: "85.3%", l: "accuracy" }, { v: "4x", l: "faster than CNN" }, { v: "11", l: "tests" }],
